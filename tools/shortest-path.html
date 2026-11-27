@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shortest Path Finder</title>
+  <meta name="description" content="Draw a network and find the shortest route between two points.">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <p class="site-title"><a href="../index.html">Operations Planning Tools</a></p>
+      <button type="button" class="btn" id="theme-toggle">Switch to dark theme</button>
+    </header>
+
+    <main>
+      <h1>Shortest path finder</h1>
+      <p class="lead">Draw a network of places (nodes) and the distances between them (links). Choose a start and an end, then find the shortest route.</p>
+
+      <div class="toolbar" role="toolbar" aria-label="Drawing tools">
+        <div class="toolbar-group" role="group" aria-label="Mode">
+          <button type="button" class="btn" data-mode="add-node" aria-pressed="true">Add place</button>
+          <button type="button" class="btn" data-mode="add-link" aria-pressed="false">Add link</button>
+          <button type="button" class="btn" data-mode="set-start" aria-pressed="false">Set start</button>
+          <button type="button" class="btn" data-mode="set-end" aria-pressed="false">Set end</button>
+          <button type="button" class="btn" data-mode="move" aria-pressed="false">Move</button>
+          <button type="button" class="btn" data-mode="delete" aria-pressed="false">Delete</button>
+        </div>
+        <div class="toolbar-group" role="group" aria-label="Actions">
+          <button type="button" class="btn btn-primary" id="find">Find shortest path</button>
+          <button type="button" class="btn" id="example">Load example</button>
+          <button type="button" class="btn" id="clear">Clear all</button>
+        </div>
+      </div>
+
+      <p class="hint" id="hint" aria-live="polite"></p>
+
+      <div class="canvas-wrap">
+        <canvas id="network" aria-label="Network drawing area"></canvas>
+      </div>
+
+      <div class="result" id="result" role="status" aria-live="polite">Add some places and links, set a start and an end, then press "Find shortest path".</div>
+      <p class="summary" id="summary"></p>
+    </main>
+  </div>
+
+  <dialog id="link-dialog" aria-labelledby="link-title">
+    <form id="link-form" novalidate>
+      <label for="link-distance" id="link-title">Distance</label>
+      <input id="link-distance" type="number" inputmode="decimal" min="0" step="any" autocomplete="off">
+      <p class="dialog-error" id="link-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="link-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add link</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../js/dijkstra.js"></script>
+  <script src="../js/shortest-path.js"></script>
+</body>
+</html>

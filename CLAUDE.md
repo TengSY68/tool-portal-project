@@ -7,11 +7,12 @@
 
 ## Project Structure
 
-The repository is nearly empty for now. As it grows, keep things simple:
-
-- `index.html` — the main page, at the top level.
-- `css/` — stylesheets.
-- `js/` — scripts.
+- `index.html` — the portal home page, with one card per tool.
+- `tools/` — one HTML page per tool (currently `shortest-path.html`).
+- `css/styles.css` — shared styles, including both themes' colours.
+- `js/theme.js` — light/dark toggle, shared by every page.
+- `js/dijkstra.js` — shortest path logic (no drawing).
+- `js/shortest-path.js` — canvas drawing and interaction for that tool.
 
 Update this section whenever the layout changes.
 
